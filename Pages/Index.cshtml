@@ -1,0 +1,1249 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Registration";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREATE X 2026 - Registration</title>
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        /* Dark gradient background matching pamphlet */
+        .bg-main {
+            background: linear-gradient(135deg, #0a1628 0%, #0d2147 30%, #132d5e 50%, #0d2147 70%, #0a1628 100%);
+            min-height: 100vh;
+        }
+        
+        /* Gold gradient text */
+        .text-gold {
+            background: linear-gradient(135deg, #f0c040 0%, #e8a820 50%, #d4941c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glowing gold border */
+        .border-gold {
+            border-color: #d4941c;
+        }
+        
+        .bg-gold { background: linear-gradient(135deg, #f0c040, #d4941c); }
+        
+        /* Subtle glow effect */
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(30, 80, 180, 0.3), 0 0 60px rgba(30, 80, 180, 0.1);
+        }
+        
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(212, 148, 28, 0.3);
+        }
+        
+        /* Partner logo placeholder */
+        .partner-box {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 10px 14px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a1628; }
+        ::-webkit-scrollbar-thumb { background: #1e50b4; border-radius: 3px; }
+        
+        /* Animated background shapes */
+        .bg-shapes::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(30, 80, 180, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .bg-shapes::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 148, 28, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        /* Form input style */
+        .form-input {
+            background: #f0f4f8;
+            border: 1px solid #d1d9e6;
+            border-radius: 8px;
+            padding: 10px 12px 10px 40px;
+            font-size: 14px;
+            width: 100%;
+            transition: all 0.2s;
+            color: #1a1a2e;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #1e50b4;
+            box-shadow: 0 0 0 3px rgba(30, 80, 180, 0.15);
+        }
+        .form-input-no-icon {
+            padding-left: 12px;
+        }
+        .form-select {
+            background: #f0f4f8;
+            border: 1px solid #d1d9e6;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            width: 100%;
+            transition: all 0.2s;
+            color: #1a1a2e;
+            appearance: auto;
+        }
+        .form-select:focus {
+            outline: none;
+            border-color: #1e50b4;
+            box-shadow: 0 0 0 3px rgba(30, 80, 180, 0.15);
+        }
+
+        /* Instructions Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-out;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            border-radius: 20px;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(30, 80, 180, 0.1);
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #1e50b4, #0d2147);
+            padding: 20px;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        .instruction-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        .instruction-item:last-child { border-bottom: none; }
+        .instruction-bullet {
+            width: 20px;
+            height: 20px;
+            background: #eef2ff;
+            color: #1e50b4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Floating Info Button */
+        .info-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #f0c040, #d4941c);
+            color: #0a1628;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 10px 25px -5px rgba(212, 148, 28, 0.4);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: none;
+        }
+        .info-fab:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px -5px rgba(212, 148, 28, 0.6);
+        }
+        .info-fab:active {
+            transform: scale(0.95);
+        }
+        .info-fab-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(212, 148, 28, 0.6);
+            animation: pulse-ring 2s infinite;
+            z-index: -1;
+        }
+        @@keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        @@keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.02); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.02); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 3s infinite;
+        }
+        
+        /* Drag & Drop Upload Zone */
+        .upload-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+            position: relative;
+        }
+        .upload-zone:hover, .upload-zone.drag-over {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .upload-zone.drag-error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .upload-icon {
+            color: #64748b;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+        .upload-zone:hover .upload-icon, .upload-zone.drag-over .upload-icon {
+            color: #3b82f6;
+        }
+        .file-info {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .file-info.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-main bg-shapes relative overflow-x-hidden">
+
+    
+  
+
+    <!-- Hero Title Section -->
+    <div class="relative z-10 py-8 max-w-7xl mx-auto px-4 flex flex-row items-center justify-between gap-2 md:gap-4">
+        
+        <!-- Left Logo (MKJC) -->
+        <div class="order-1 flex-none w-28 md:w-40 lg:w-56 flex justify-start">
+             <img src="/images/mkjc.png" alt="MKJC Logo" class="w-full h-auto object-contain bg-white rounded-lg p-1 md:p-2 shadow-lg hover:scale-105 transition-transform duration-300" />
+        </div>
+
+        <!-- Center Title -->
+        <div class="order-2 flex-1 text-center px-2">
+            <h1 class="font-orbitron text-3xl md:text-5xl lg:text-6xl font-black text-gold tracking-wider mb-2 drop-shadow-lg">
+                CREATE<span class="text-white" style="-webkit-text-fill-color: white;">X</span> 2026
+            </h1>
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <div class="h-px w-8 md:w-16 bg-gradient-to-r from-transparent to-yellow-500"></div>
+                <span class="text-yellow-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] glow-gold">National Level</span>
+                <div class="h-px w-8 md:w-16 bg-gradient-to-l from-transparent to-yellow-500"></div>
+            </div>
+            <h2 class="text-white text-lg md:text-xl lg:text-2xl font-bold uppercase tracking-wide drop-shadow-md">
+                Idea & Prototype Fest
+            </h2>
+            <p class="text-blue-300 text-xs md:text-sm mt-2 max-w-xl mx-auto px-1 md:px-4 hidden sm:block">
+                Turn your ideas into impactful prototypes and prototypes into real-world products.
+            </p>
+        </div>
+
+        <!-- Right Logo (Vedhams Midway) -->
+        <div class="order-3 flex-none w-28 md:w-40 lg:w-56 flex justify-end">
+             <img src="/images/vm.png" alt="Vedhams Midway Logo" class="w-full h-auto object-contain bg-white rounded-lg p-1 md:p-2 shadow-lg hover:scale-105 transition-transform duration-300" />
+        </div>
+
+    </div>
+
+    <!-- Main 3-Column Layout -->
+    <div class="max-w-7xl mx-auto px-4 pb-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- LEFT COLUMN: Event Info -->
+            <div class="lg:col-span-3 space-y-5 hidden lg:block">
+                
+                <!-- Innovation Tracks -->
+                <div class="rounded-2xl overflow-hidden glow-blue">
+                    <div class="bg-gold px-4 py-2.5 text-center">
+                        <h3 class="font-bold text-sm text-gray-900 uppercase tracking-wider">Innovation Tracks</h3>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-b-2xl p-5">
+                        <ul class="space-y-2.5">
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> Sustainability
+                            </li>
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> Smart Mobility and EV
+                            </li>
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> Healthcare Technology
+                            </li>
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> Agri and Rural Innovation
+                            </li>
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> AI, IoT and Automation
+                            </li>
+                            <li class="flex items-center gap-2 text-white text-sm">
+                                <span class="text-yellow-400">✦</span> Education and Social Impact
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Event Benefits -->
+                <div class="rounded-2xl overflow-hidden">
+                    <div class="bg-gold px-4 py-2.5 text-center">
+                        <h3 class="font-bold text-sm text-gray-900 uppercase tracking-wider">Event Benefits</h3>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-b-2xl p-5">
+                        <ul class="space-y-2 text-blue-100 text-sm">
+                            <li class="flex items-start gap-2">
+                                <span class="text-yellow-400 mt-0.5">★</span>
+                                <span>Pitch innovative ideas</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-yellow-400 mt-0.5">★</span>
+                                <span>Exhibit working prototypes</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-yellow-400 mt-0.5">★</span>
+                                <span>Receive expert mentorship and feedback</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-yellow-400 mt-0.5">★</span>
+                                <span>Compete for exciting cash prizes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Prize -->
+                <div class="bg-gradient-to-br from-yellow-500/20 to-amber-600/20 border border-yellow-500/30 rounded-2xl p-5 text-center glow-gold">
+                    <p class="text-yellow-300 text-xs uppercase tracking-wider mb-1">Winning Cash Prize</p>
+                    <p class="font-orbitron text-4xl font-black text-gold">₹1,00,000</p>
+                    <div class="mt-3 bg-green-500/20 border border-green-500/30 rounded-lg py-1.5 px-3 inline-block">
+                        <span class="text-green-400 font-bold text-xs uppercase tracking-wider">Registration FREE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER COLUMN: Registration Form -->
+            <div class="lg:col-span-6">
+                <!-- Header Bar -->
+                <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 rounded-t-2xl p-4 text-center shadow-lg relative glow-blue">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImEiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYSkiLz48L3N2Zz4=')] rounded-t-2xl opacity-50"></div>
+                    <h1 class="text-white font-bold text-xl uppercase tracking-wider flex items-center justify-center gap-2 relative z-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        Team Registration
+                    </h1>
+                </div>
+
+                <!-- Form Card -->
+                <div class="bg-white rounded-b-2xl shadow-2xl p-6 sm:p-8">
+                    
+                    @if (Model.SuccessMessage != null)
+                    {
+                        <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded-r-md text-sm" role="alert">
+                            <strong class="font-bold">Success:</strong> @Model.SuccessMessage
+                        </div>
+                    }
+
+                    @if (Model.ErrorMessage != null)
+                    {
+                        <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-r-md text-sm" role="alert">
+                            <strong class="font-bold">Error:</strong> @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data">
+                        
+                        <!-- Section: Registration Details -->
+                        <div class="mb-4">
+                            <h2 class="text-sm font-bold text-gray-700 uppercase tracking-wide border-b-2 border-blue-600 pb-2 mb-4 inline-block">Registration Details <span class="text-red-500">*</span></h2>
+                            
+                            <div class="space-y-2">
+                                <!-- 1. Email Address -->
+                                <div>
+                                    <label asp-for="Registration.Email" class="block text-xs font-semibold text-gray-600 mb-1.5">Email Address(Team Lead)</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-blue-400">
+                                              <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+                                              <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+                                            </svg>
+                                        </div>
+                                        <input asp-for="Registration.Email" type="email" class="form-input" placeholder="name@example.com" />
+                                    </div>
+                                    <span asp-validation-for="Registration.Email" class="text-red-500 text-xs mt-1 block"></span>
+                                </div>
+
+                                <!-- 2. Team Name -->
+                                <div>
+                                    <label asp-for="Registration.TeamName" class="block text-xs font-semibold text-gray-600 mb-1.5">Team Name</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-blue-400">
+                                              <path fill-rule="evenodd" d="M8.25 6.75a3.75 3.75 0 117.5 0 3.75 3.75 0 01-7.5 0zM15.75 9.75a3 3 0 116 0 3 3 0 01-6 0zM2.25 9.75a3 3 0 116 0 3 3 0 01-6 0zM6.31 15.117A6.745 6.745 0 0112 12a6.745 6.745 0 016.709 7.498.75.75 0 01-.372.568A18.034 18.034 0 0112 21.75a18.034 18.034 0 01-6.337-1.684.75.75 0 01-.372-.568 6.787 6.787 0 011.019-4.38z" clip-rule="evenodd" />
+                                              <path d="M5.082 14.254a8.287 8.287 0 00-1.308 5.135 9.687 9.687 0 01-1.764-.44l-.115-.04a.563.563 0 01-.373-.487l-.01-.121a3.75 3.75 0 013.57-4.047zM20.226 19.389a8.287 8.287 0 00-1.308-5.135 3.75 3.75 0 013.57 4.047l-.01.121a.563.563 0 01-.373.486l-.115.04c-.567.2-1.156.349-1.764.441z" />
+                                            </svg>
+                                        </div>
+                                        <input asp-for="Registration.TeamName" class="form-input" placeholder="e.g. Innovators 2026" />
+                                    </div>
+                                    <span asp-validation-for="Registration.TeamName" class="text-red-500 text-xs mt-1 block"></span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- 3. Full Name (Team Leader) -->
+                                    <div>
+                                        <label asp-for="Registration.LeaderName" class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name (Team Leader)</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-blue-400">
+                                                  <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
+                                                </svg>
+                                            </div>
+                                            <input asp-for="Registration.LeaderName" class="form-input" placeholder="Full Name" />
+                                        </div>
+                                        <span asp-validation-for="Registration.LeaderName" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+
+                                    <!-- 4. Mobile Number (WhatsApp) -->
+                                    <div>
+                                        <label asp-for="Registration.Mobile" class="block text-xs font-semibold text-gray-600 mb-1.5">Mobile Number (WhatsApp)</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-blue-400">
+                                                  <path fill-rule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clip-rule="evenodd" />
+                                                </svg>
+                                            </div>
+                                            <input asp-for="Registration.Mobile" type="tel" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-input" placeholder="10-digit number" />
+                                        </div>
+                                        <span asp-validation-for="Registration.Mobile" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+                                </div>
+
+                                <!-- 5. College / Organisation -->
+                                <div>
+                                    <label asp-for="Registration.College" class="block text-xs font-semibold text-gray-600 mb-1.5">College / Organisation Name</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-blue-400">
+                                              <path d="M11.7 2.805a.75.75 0 01.6 0A60.65 60.65 0 0122.83 8.72a.75.75 0 01-.231 1.337 49.949 49.949 0 00-9.902 3.912l-.003.002-.34.18a.75.75 0 01-.707 0A50.009 50.009 0 007.5 12.174v-.224c0-.131.067-.248.172-.311a54.614 54.614 0 014.653-2.52.75.75 0 00-.65-1.352 56.129 56.129 0 00-4.78 2.589 1.868 1.868 0 00-.925 1.746V12.174a49.2 49.2 0 00-4.646 3.787.75.75 0 01-1.06-1.06 50.725 50.725 0 0111.45-9.396z" />
+                                              <path fill-rule="evenodd" d="M19.462 14.161a49.822 49.822 0 00-4.39 3.663.75.75 0 01-1.144 0 50.06 50.06 0 00-4.39-3.663A1.5 1.5 0 019 13v6a3 3 0 016 0v-6a1.5 1.5 0 01.462-1.161zM10.5 19v-2.25a.75.75 0 01.75-.75h1.5a.75.75 0 01.75.75V19a1.5 1.5 0 01-1.5 1.5h-1.5a1.5 1.5 0 01-1.5-1.5z" clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <input asp-for="Registration.College" class="form-input" placeholder="Enter College / Organisation" />
+                                    </div>
+                                    <span asp-validation-for="Registration.College" class="text-red-500 text-xs mt-1 block"></span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- 6. State -->
+                                    <div>
+                                        <label asp-for="Registration.State" class="block text-xs font-semibold text-gray-600 mb-1.5">State</label>
+                                        <select asp-for="Registration.State" id="state-select" asp-items="Model.States" class="form-select">
+                                            <option value="">Select State</option>
+                                        </select>
+                                        <span asp-validation-for="Registration.State" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+                                    <!-- 7. District -->
+                                    <div>
+                                        <label asp-for="Registration.District" class="block text-xs font-semibold text-gray-600 mb-1.5">District</label>
+                                        <select asp-for="Registration.District" id="district-select" asp-items="Model.Districts" class="form-select">
+                                            <option value="">Select District</option>
+                                        </select>
+                                        <span asp-validation-for="Registration.District" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Project Details -->
+                        <div class="mb-4">
+                            <h2 class="text-sm font-bold text-gray-700 uppercase tracking-wide border-b-2 border-blue-600 pb-2 mb-4 inline-block">Project Submission <span class="text-red-500">*</span></h2>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label asp-for="Registration.Track" class="block text-xs font-semibold text-gray-600 mb-1.5">Track</label>
+                                        <select asp-for="Registration.Track" id="track-select" class="form-select">
+                                            <option value="">Select Track</option>
+                                            <option value="Idea">Idea (PPT/PDF)</option>
+                                            <option value="Prototype">Prototype (Image)</option>
+                                        </select>
+                                        <span asp-validation-for="Registration.Track" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Registration.Theme" class="block text-xs font-semibold text-gray-600 mb-1.5">Theme</label>
+                                        <select asp-for="Registration.Theme" class="form-select">
+                                            <option value="">Select Theme</option>
+                                            <option value="Sustainability">Sustainability</option>
+                                            <option value="Smart Mobility and EV">Smart Mobility and EV</option>
+                                            <option value="Health Care Technology">Health Care Technology</option>
+                                            <option value="Agri and Rural Innovation">Agri and Rural Innovation</option>
+                                            <option value="AI, IoT and Automation">AI, IoT and Automation</option>
+                                            <option value="Education and Social Impact">Education and Social Impact</option>
+                                        </select>
+                                        <span asp-validation-for="Registration.Theme" class="text-red-500 text-xs mt-1 block"></span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label id="file-upload-label" asp-for="UploadFile" class="block text-xs font-semibold text-gray-600 mb-1.5">Upload File</label>
+                                    <label id="file-upload-label" asp-for="UploadFile" class="block text-xs font-semibold text-gray-600 mb-1.5">Upload File</label>
+                                    
+                                    <!-- Hidden File Input -->
+                                    <input asp-for="UploadFile" type="file" id="file-upload" class="hidden" />
+
+                                    <!-- Custom Drop Zone -->
+                                    <div id="drop-zone" class="upload-zone">
+                                        <div class="upload-content pointer-events-none">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                            </svg>
+                                            <p class="text-sm text-gray-600 font-medium">Drag & Drop or <span class="text-blue-600">Click to Browse</span></p>
+                                            <p id="file-hint" class="text-xs text-gray-400 mt-1">Select a track first</p>
+                                        </div>
+                                        <div id="file-display" class="file-info">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            <span id="filename-text" class="truncate max-w-[200px]"></span>
+                                            <button type="button" id="remove-file" class="text-red-500 hover:text-red-700 ml-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="UploadFile" class="text-red-500 text-xs mt-1 block"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section: Team Members (Dynamic) -->
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center border-b-2 border-blue-600 pb-2 mb-4">
+                                <h2 class="text-sm font-bold text-gray-700 uppercase tracking-wide flex items-center gap-2">
+                                    Team Members 
+                                    <div class="flex gap-1 text-xs font-semibold">
+                                        <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-md" title="Male">M <span id="count-male">(0)</span></span>
+                                        <span class="bg-pink-100 text-pink-800 px-2 py-0.5 rounded-md" title="Female">F <span id="count-female">(0)</span></span>
+                                        <span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md" title="Other">O <span id="count-other">(0)</span></span>
+                                    </div>
+                                </h2>
+                                <button type="button" id="add-member-btn" class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+                                      <path fill-rule="evenodd" d="M12 3.75a.75.75 0 01.75.75v6.75h6.75a.75.75 0 010 1.5h-6.75v6.75a.75.75 0 01-1.5 0v-6.75H4.5a.75.75 0 010-1.5h6.75V4.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+                                    </svg>
+                                    Add Member
+                                </button>
+                            </div>
+                            <div id="team-members-container" class="space-y-2">
+                                <!-- Column Headers (Visible on larger screens) -->
+                                <div class="hidden md:flex gap-4 px-3 text-xs font-bold text-gray-500 uppercase tracking-wide">
+                                    <div class="flex-1 flex gap-2">
+                                        <div class="flex-1">Name</div>
+                                        <div class="w-24">WhatsApp No.</div>
+                                    </div>
+                                    <div class="w-[240px]">Gender</div>
+                                    <div class="w-5"></div> <!-- Spacer for remove button -->
+                                </div>
+
+                                @for (int i = 0; i < Model.Registration.TeamMembers.Count; i++)
+                                {
+                                    <div class="member-row flex flex-wrap items-center gap-2 p-2 bg-gray-50 rounded-lg shadow-sm border border-gray-100">
+                                        <div class="flex-1 flex gap-2 min-w-[300px]">
+                                            <input name="Registration.TeamMembers[@i].Name" value="@Model.Registration.TeamMembers[i].Name" class="form-input form-input-no-icon flex-1 min-w-[150px]" placeholder="Member Name" />
+                                            <input name="Registration.TeamMembers[@i].Mobile" value="@Model.Registration.TeamMembers[i].Mobile" type="tel" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-input form-input-no-icon w-24" placeholder="WhatsApp No." />
+                                        </div>
+                                        <div class="w-[240px] flex items-center justify-between bg-white border border-[#d1d9e6] rounded-lg px-3 py-2.5">
+                                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                                <input type="radio" name="Registration.TeamMembers[@i].Gender" value="Male" checked="@(Model.Registration.TeamMembers[i].Gender == "Male")" class="text-blue-600 focus:ring-blue-600 w-3.5 h-3.5" />
+                                                <span class="text-xs text-gray-700 font-medium">Male</span>
+                                            </label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                                <input type="radio" name="Registration.TeamMembers[@i].Gender" value="Female" checked="@(Model.Registration.TeamMembers[i].Gender == "Female")" class="text-pink-600 focus:ring-pink-600 w-3.5 h-3.5" />
+                                                <span class="text-xs text-gray-700 font-medium">Female</span>
+                                            </label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                                <input type="radio" name="Registration.TeamMembers[@i].Gender" value="Other" checked="@(Model.Registration.TeamMembers[i].Gender == "Other")" class="text-purple-600 focus:ring-purple-600 w-3.5 h-3.5" />
+                                                <span class="text-xs text-gray-700 font-medium">Other</span>
+                                            </label>
+                                        </div>
+                                        <button type="button" class="text-gray-400 hover:text-red-500 transition-colors remove-btn flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50" title="Remove Member">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Section: Logistics -->
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-5 mb-4 border border-blue-100">
+                            <h2 class="text-sm font-bold text-blue-800 uppercase tracking-wide mb-3">Event Logistics</h2>
+                            <div class="flex flex-col sm:flex-row gap-6">
+                                <div class="flex flex-col gap-2">
+                                    <span class="text-sm text-gray-700 font-medium">Will you be attending the event in person on campus?</span>
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex items-center gap-2">
+                                            <input asp-for="Registration.Attendance" type="radio" value="Yes" id="attend-yes" class="text-blue-600 focus:ring-blue-600">
+                                            <label for="attend-yes" class="text-sm text-gray-600">Yes</label>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <input asp-for="Registration.Attendance" type="radio" value="No" id="attend-no" class="text-blue-600 focus:ring-blue-600">
+                                            <label for="attend-no" class="text-sm text-gray-600">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <span class="text-sm text-gray-700 font-medium">Accomodation Required (Girls)?</span>
+                                    <div class="flex items-center gap-2">
+                                        <input asp-for="Registration.Accommodation" type="radio" value="Yes" id="accom-yes" class="text-blue-600 focus:ring-blue-600">
+                                        <label for="accom-yes" class="text-sm text-gray-600">Yes</label>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input asp-for="Registration.Accommodation" type="radio" value="No" id="accom-no" class="text-blue-600 focus:ring-blue-600">
+                                        <label for="accom-no" class="text-sm text-gray-600">No</label>
+                                    </div>
+                                    <div id="accom-count-container" class="hidden">
+                                        <input asp-for="Registration.AccomCount" type="number" placeholder="Count" class="w-20 rounded-md border border-gray-300 bg-white py-1.5 px-2 text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 px-4 py-3.5 text-sm font-bold text-white shadow-lg hover:shadow-xl hover:from-blue-800 hover:via-blue-700 hover:to-blue-800 uppercase tracking-widest transition-all duration-300 transform hover:scale-[1.01]">
+                                Submit Registration
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Event Details & Contacts -->
+            <div class="lg:col-span-3 hidden lg:block space-y-5">
+                
+                <!-- Event Date & Venue -->
+                <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-5 text-center">
+                    <div class="bg-blue-500/20 border border-blue-400/30 rounded-xl p-4 mb-4">
+                        <p class="text-blue-300 text-xs uppercase tracking-wider mb-1">Event Date</p>
+                        <p class="font-orbitron text-2xl font-bold text-white">27 Feb 2026</p>
+                        <p class="text-yellow-400 font-semibold text-sm mt-1">10:00 AM</p>
+                    </div>
+                    <div class="flex items-start gap-2 text-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                        </svg>
+                        <div>
+                            <p class="text-white font-semibold text-sm">MKJC for Women (Autonomous)</p>
+                            <p class="text-blue-300 text-xs mt-0.5">Vaniyambadi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Persons -->
+                <div class="rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-red-600 to-red-700 px-4 py-2.5 text-center">
+                        <h3 class="font-bold text-sm text-white uppercase tracking-wider">Contact</h3>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-b-2xl p-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 bg-gradient-to-br from-blue-500/30 to-blue-600/30 rounded-full flex items-center justify-center border border-blue-400/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-blue-300">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">Dr. D. Vetrivelan</p>
+                                <p class="text-yellow-400 text-xs font-medium">+91 96298 80557</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 bg-gradient-to-br from-green-500/30 to-green-600/30 rounded-full flex items-center justify-center border border-green-400/30">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-green-300">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">Dr. H. Lookman Sithic</p>
+                                <p class="text-yellow-400 text-xs font-medium">+91 94865 84061</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Travel Help Desk -->
+                <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-5">
+                    <h4 class="font-bold text-yellow-400 text-sm mb-3 uppercase tracking-wide">Travel Help Desk</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-white text-base font-medium">Dr. A. Sumyirra</span>
+                            <a href="tel:9894877881" class="bg-green-500/20 text-green-400 text-sm font-bold px-3 py-1.5 rounded-full border border-green-500/30 hover:bg-green-500/30 transition">📞 9894877881</a>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-white text-base font-medium">Mrs. Sumathi</span>
+                            <a href="tel:8903687681" class="bg-green-500/20 text-green-400 text-sm font-bold px-3 py-1.5 rounded-full border border-green-500/30 hover:bg-green-500/30 transition">📞 8903687681</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur border border-white/10 rounded-2xl p-5">
+                    <h4 class="font-bold text-yellow-400 text-sm mb-3 uppercase tracking-wide">Girls Hostel Accommodation</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-white text-base font-medium">Dr. Nithya</span>
+                            <a href="tel:9789683142" class="bg-green-500/20 text-green-400 text-sm font-bold px-3 py-1.5 rounded-full border border-green-500/30 hover:bg-green-500/30 transition">📞 9789683142</a>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-white text-base font-medium">Dr. Jasmine</span>
+                            <a href="tel:9488017248" class="bg-green-500/20 text-green-400 text-sm font-bold px-3 py-1.5 rounded-full border border-green-500/30 hover:bg-green-500/30 transition">📞 9488017248</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Register Now CTA -->
+                <div class="bg-gradient-to-br from-yellow-500/20 to-amber-600/20 border border-yellow-500/30 rounded-2xl p-5 text-center animate-heartbeat">
+                    <p class="text-yellow-300 text-xs uppercase tracking-wider font-semibold mb-1">Register Now</p>
+                    <p class="text-white text-sm">Application Deadline</p>
+                    <p class="font-orbitron text-lg font-bold text-yellow-400 mt-1">22.02.2026</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-[#050b14] border-t border-white/5 py-4 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2 text-sm md:text-base">
+            <a href="https://vedhamsmidway.com" target="_blank" class="font-bold text-white hover:text-gray-200 transition tracking-wide no-underline">
+                Vedhams Midway
+            </a>
+            <span class="text-white md:inline">|</span>
+            <a href="https://mindsparksoftsolutions.com" target="_blank" class="font-bold text-white hover:text-gray-200 transition tracking-wide no-underline">
+                Mind Spark Soft Solutions
+            </a>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header flex justify-between items-center">
+                <div>
+                    <h3 class="font-orbitron text-lg font-bold tracking-wider">EVENT INSTRUCTIONS</h3>
+                    <p class="text-blue-200 text-xs mt-1">Please read carefully before proceeding</p>
+                </div>
+                <button id="close-modal-top" class="text-white hover:text-yellow-400 font-bold p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-1">
+                <div class="instruction-item">
+                    <div class="instruction-bullet">1</div>
+                    <p class="text-gray-700 text-sm">Students must wear their college ID card.</p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">2</div>
+                    <p class="text-gray-700 text-sm">Refreshments will be provided by the college.</p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">3</div>
+                    <p class="text-gray-700 text-sm">On entry to the college students should confirm their registration and collect Event Id card.</p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">4</div>
+                    <p class="text-gray-700 text-sm">Those who required lunch have to pay <strong>Rs 100</strong> in the registration count itself and collect the lunch token. (Only Veg).</p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">5</div>
+                    <p class="text-gray-700 text-sm">All the Participants can also collect the Participation Certificate in the Registration counter.</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 my-4">
+                    <h4 class="text-blue-800 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        PPT Slides Requirements
+                    </h4>
+                    <p class="text-gray-600 text-xs leading-relaxed">
+                        Your PPT must include: <span class="font-semibold">Cover / Introduction, Problem Statement, Existing Solutions, Your Solution, Product / Prototype, Unique Selling Proposition (USP), Market Opportunity, Revenue Model, Execution Plan, Traction / Validation / Evaluation.</span>
+                    </p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">!</div>
+                    <p class="text-gray-700 text-sm font-medium">No on-spot changes in the PPT are allowed.</p>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-bullet">📅</div>
+                    <p class="text-red-600 text-sm font-bold">Last date to submit this form is 22.02.2026</p>
+                </div>
+                
+                <div class="pt-6">
+                    <button id="close-modal-btn" class="w-full bg-gradient-to-r from-blue-700 to-blue-800 text-white font-bold py-3 rounded-xl shadow-lg hover:from-blue-800 hover:to-blue-900 transition-all uppercase tracking-widest text-xs">
+                        I Understand & Proceed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Re-open Button -->
+    <button id="reopen-instructions" class="info-fab" title="View Instructions">
+        <div class="info-fab-pulse"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+    </button>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Instructions Modal logic
+            const modal = document.getElementById('instructions-modal');
+            const closeTop = document.getElementById('close-modal-top');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const reopenBtn = document.getElementById('reopen-instructions');
+
+            function showModal() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scroll
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = ''; // Restore scroll
+            }
+
+            // Show modal on load
+            setTimeout(showModal, 500);
+            console.log("CreateX2026: Page Loaded");
+
+            closeTop.addEventListener('click', closeModal);
+            closeBtn.addEventListener('click', closeModal);
+            reopenBtn.addEventListener('click', showModal);
+
+            // Dynamic Team Members
+            const container = document.getElementById('team-members-container');
+            const addBtn = document.getElementById('add-member-btn');
+            
+            function reindexMembers() {
+                const rows = container.querySelectorAll('.member-row');
+                rows.forEach((row, index) => {
+                    const nameInput = row.querySelector('input[name*=".Name"]');
+                    if(nameInput) nameInput.name = `Registration.TeamMembers[${index}].Name`;
+
+                    const mobileInput = row.querySelector('input[type="tel"]');
+                    if(mobileInput) mobileInput.name = `Registration.TeamMembers[${index}].Mobile`;
+
+                    const radios = row.querySelectorAll('input[type="radio"]');
+                    radios.forEach(r => {
+                        r.name = `Registration.TeamMembers[${index}].Gender`;
+                    });
+                });
+                
+                // Update gender counts
+                let m = 0, f = 0, o = 0;
+                rows.forEach(row => {
+                    const checkedRadio = row.querySelector('input[type="radio"]:checked');
+                    if (checkedRadio) {
+                        const gender = checkedRadio.value;
+                        if (gender === 'Male') m++;
+                        else if (gender === 'Female') f++;
+                        else if (gender === 'Other') o++;
+                    }
+                });
+
+                document.getElementById('count-male').textContent = `(${m})`;
+                document.getElementById('count-female').textContent = `(${f})`;
+                document.getElementById('count-other').textContent = `(${o})`;
+            }
+
+            // Attach change listeners to existing rows on load
+            function attachGenderListeners() {
+                container.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.removeEventListener('change', reindexMembers); // Prevent duplicates
+                    radio.addEventListener('change', reindexMembers);
+                });
+            }
+
+            // Initial call
+            reindexMembers();
+            attachGenderListeners();
+
+            addBtn.addEventListener('click', function() {
+                // Validate last row before adding a new one
+                const existingRows = container.querySelectorAll('.member-row');
+                if (existingRows.length > 0) {
+                    const lastRow = existingRows[existingRows.length - 1];
+                    const nameInput = lastRow.querySelector('input[name*=".Name"]');
+                    const mobileInput = lastRow.querySelector('input[type="tel"]');
+                    const genderChecked = lastRow.querySelector('input[type="radio"]:checked');
+
+                    // Basic empty check
+                    if (!nameInput.value.trim() || !mobileInput.value.trim() || !genderChecked) {
+                         // Alert user to fill the row
+                        alert("Please fill in the Name, WhatsApp No., and Gender for the current member before adding a new one.");
+                        lastRow.classList.add('ring-2', 'ring-red-400');
+                        setTimeout(() => lastRow.classList.remove('ring-2', 'ring-red-400'), 2000);
+                        return;
+                    }
+
+                    // Check for duplicates
+                    let isDuplicate = false;
+                    for(let i = 0; i < existingRows.length - 1; i++) {
+                        const rowName = existingRows[i].querySelector('input[name*=".Name"]').value.trim();
+                        const rowMobile = existingRows[i].querySelector('input[type="tel"]').value.trim();
+                        
+                        if(rowName.toLowerCase() === nameInput.value.trim().toLowerCase() && rowMobile === mobileInput.value.trim()) {
+                            isDuplicate = true;
+                            break;
+                        }
+                    }
+
+                    if(isDuplicate) {
+                        alert("This member is already added to the team.");
+                        lastRow.classList.add('ring-2', 'ring-red-400');
+                        setTimeout(() => lastRow.classList.remove('ring-2', 'ring-red-400'), 2000);
+                        return;
+                    }
+                }
+                const index = existingRows.length;
+                const div = document.createElement('div');
+                div.className = 'member-row flex flex-wrap items-center gap-2 p-2 bg-gray-50 rounded-lg shadow-sm border border-gray-100';
+                div.innerHTML = `
+                    <div class="flex-1 flex gap-2 min-w-[300px]">
+                        <input name="Registration.TeamMembers[${index}].Name" class="form-input form-input-no-icon flex-1 min-w-[150px]" placeholder="Member Name" />
+                        <input name="Registration.TeamMembers[${index}].Mobile" type="tel" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-input form-input-no-icon w-24" placeholder="WhatsApp No." />
+                    </div>
+                    <div class="w-[240px] flex items-center justify-between bg-white border border-[#d1d9e6] rounded-lg px-3 py-2.5">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="Registration.TeamMembers[${index}].Gender" value="Male" class="text-blue-600 focus:ring-blue-600 w-3.5 h-3.5" />
+                            <span class="text-xs text-gray-700 font-medium">Male</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="Registration.TeamMembers[${index}].Gender" value="Female" class="text-pink-600 focus:ring-pink-600 w-3.5 h-3.5" />
+                            <span class="text-xs text-gray-700 font-medium">Female</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="Registration.TeamMembers[${index}].Gender" value="Other" class="text-purple-600 focus:ring-purple-600 w-3.5 h-3.5" />
+                            <span class="text-xs text-gray-700 font-medium">Other</span>
+                        </label>
+                    </div>
+                    <button type="button" class="text-gray-400 hover:text-red-500 transition-colors remove-btn flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50" title="Remove Member">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                `;
+                container.appendChild(div);
+                
+                // Update count immediately
+                reindexMembers();
+                attachGenderListeners();
+                
+                div.querySelector('.remove-btn').addEventListener('click', function() {
+                    div.remove();
+                    reindexMembers();
+                });
+            });
+
+            // Initial remove
+            container.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.member-row').remove();
+                    reindexMembers();
+                });
+            });
+
+            // Track & File Upload Logic
+            const trackSelect = document.getElementById('track-select');
+            const fileInput = document.getElementById('file-upload');
+            const fileLabel = document.getElementById('file-upload-label');
+            const fileHint = document.getElementById('file-hint');
+            const dropZone = document.getElementById('drop-zone');
+            const fileDisplay = document.getElementById('file-display');
+            const filenameText = document.getElementById('filename-text');
+            const removeFileBtn = document.getElementById('remove-file');
+
+            // Drag & Drop Handling
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight(e) {
+                dropZone.classList.add('drag-over');
+            }
+
+            function unhighlight(e) {
+                dropZone.classList.remove('drag-over');
+            }
+
+            dropZone.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }
+
+            // Click Handling
+            dropZone.addEventListener('click', () => fileInput.click());
+
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+
+            function handleFiles(files) {
+                if (files.length > 0) {
+                    const file = files[0];
+                    // Validate type based on track
+                    const track = trackSelect.value;
+                    let valid = true;
+                    
+                    if (track === 'Idea' && !file.name.match(/\.(pdf|ppt|pptx)$/i)) valid = false;
+                    if (track === 'Prototype' && !file.name.match(/\.(jpg|jpeg|png)$/i)) valid = false;
+
+                    if (!valid && track) {
+                        alert(`Invalid file type for ${track} track.`);
+                        fileInput.value = ''; // Clear input
+                        return;
+                    }
+
+                    // Update UI
+                    filenameText.textContent = file.name;
+                    fileDisplay.classList.add('active');
+                    dropZone.querySelector('.upload-content').classList.add('hidden');
+                    
+                    // Assign to input if dropped (handling for manual assignment for drop is complex, mostly visual here as input needs DataTransfer)
+                    if (files !== fileInput.files) {
+                        fileInput.files = files; // Modern browsers allow this
+                    }
+                }
+            }
+
+            removeFileBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent opening file dialog
+                fileInput.value = '';
+                fileDisplay.classList.remove('active');
+                dropZone.querySelector('.upload-content').classList.remove('hidden');
+            });
+
+            function updateFileInput() {
+                const track = trackSelect.value;
+                // Clear previous file on track change? Optional, keeping for now
+                
+                if (track === 'Idea') {
+                    fileLabel.textContent = 'Upload PPT (PDF/PPT/PPTX)';
+                    fileInput.accept = '.pdf,.ppt,.pptx';
+                    fileHint.textContent = 'Max 10MB. Format: PDF/PPT';
+                } else if (track === 'Prototype') {
+                    fileLabel.textContent = 'Upload Image (JPG/PNG)';
+                    fileInput.accept = '.jpg,.jpeg,.png';
+                    fileHint.textContent = 'Max 10MB. Format: JPG/PNG';
+                } else {
+                    fileLabel.textContent = 'Upload File';
+                    fileInput.accept = '';
+                    fileHint.textContent = 'Select a track first';
+                }
+            }
+
+            trackSelect.addEventListener('change', updateFileInput);
+            updateFileInput(); 
+
+            // State -> District Cascading Logic
+            const stateSelect = document.getElementById('state-select');
+            const districtSelect = document.getElementById('district-select');
+
+            stateSelect.addEventListener('change', function() {
+                const state = this.value;
+                // Clear current districts
+                districtSelect.innerHTML = '<option value="">Select District</option>';
+
+                if (!state) return;
+
+                fetch(`/Index?handler=Districts&state=${encodeURIComponent(state)}`)
+                    .then(res => res.json())
+                    .then(districts => {
+                        districts.forEach(d => {
+                            const opt = document.createElement('option');
+                            opt.value = d;
+                            opt.textContent = d;
+                            districtSelect.appendChild(opt);
+                        });
+                    });
+            });
+
+            // Accommodation Logic
+            const accomYes = document.getElementById('accom-yes');
+            const accomNo = document.getElementById('accom-no');
+            const accomCountContainer = document.getElementById('accom-count-container');
+
+            function updateAccom() {
+                if (accomYes.checked) {
+                    accomCountContainer.classList.remove('hidden');
+                } else {
+                    accomCountContainer.classList.add('hidden');
+                }
+            }
+
+            accomYes.addEventListener('change', updateAccom);
+            accomNo.addEventListener('change', updateAccom);
+            updateAccom(); 
+            // Accommodation validation
+            const accomCountInput = document.querySelector('input[name="Registration.AccomCount"]');
+            
+            function validateAccomCount() {
+                if (!accomCountInput || !accomYes.checked) return true;
+                
+                const count = parseInt(accomCountInput.value) || 0;
+                let femaleCount = 0;
+                container.querySelectorAll('input[name*=".Gender"]:checked').forEach(r => {
+                    if (r.value === 'Female') femaleCount++;
+                });
+
+                if (count > femaleCount) {
+                    alert(`Accommodation count (${count}) cannot exceed the number of female team members (${femaleCount}).`);
+                    accomCountInput.value = femaleCount;
+                    return false;
+                }
+                return true;
+            }
+
+            if (accomCountInput) {
+                accomCountInput.addEventListener('change', validateAccomCount);
+            }
+
+            // Form submission validation and double-submit protection
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                // Prevent duplicate submissions if flag is set
+                if (form.dataset.submitting === "true") {
+                    e.preventDefault();
+                    return;
+                }
+
+                // Check custom validations
+                if (!validateAccomCount()) {
+                    e.preventDefault();
+                    return;
+                }
+
+                // If we get here, the form is valid (HTML5 + custom)
+                // Disable button immediately to prevent double clicks
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Processing...';
+                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                }
+
+                // Set flag and show loader
+                form.dataset.submitting = "true";
+                const loadingOverlay = document.getElementById('loading-overlay');
+                if (loadingOverlay) loadingOverlay.classList.remove('hidden');
+            });
+
+        });
+    </script>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-75 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl flex flex-col items-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+            <p class="text-gray-700 font-semibold">Processing Registration...</p>
+            <p class="text-gray-500 text-sm">Please wait, do not refresh content.</p>
+        </div>
+    </div>
+    </script>
+</body>
+</html>
